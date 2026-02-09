@@ -1,0 +1,398 @@
+/* ═══════════════════════════════════════════
+   Elementor Pro Patcher — Premium Dark UI
+   Minimal & Clean Version
+   ═══════════════════════════════════════════ */
+
+:root {
+    --bg-primary: #0a0b14;
+    --bg-glass: rgba(255, 255, 255, 0.04);
+    --text-primary: #e8e9f0;
+    --text-secondary: #8a8da0;
+    --text-muted: #555770;
+    --accent-1: #667eea;
+    --accent-2: #764ba2;
+    --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-accent: rgba(102, 126, 234, 0.3);
+    --radius-xl: 20px;
+    --shadow-glow: 0 0 40px rgba(102, 126, 234, 0.15);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ─── Animated Background ─── */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #667eea, transparent 70%);
+    top: -10%;
+    right: -5%;
+    animation-duration: 25s;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #764ba2, transparent 70%);
+    bottom: -10%;
+    left: -5%;
+    animation-delay: -5s;
+    animation-duration: 30s;
+}
+
+.orb-3 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #f093fb, transparent 70%);
+    top: 50%;
+    left: 50%;
+    animation-delay: -10s;
+    animation-duration: 22s;
+}
+
+.orb-4 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, #00d2ff, transparent 70%);
+    top: 30%;
+    right: 20%;
+    opacity: 0.2;
+    animation-delay: -15s;
+    animation-duration: 28s;
+}
+
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(40px, -60px) scale(1.1);
+    }
+
+    50% {
+        transform: translate(-30px, 40px) scale(0.95);
+    }
+
+    75% {
+        transform: translate(50px, 20px) scale(1.05);
+    }
+}
+
+/* ─── App Container — Centered ─── */
+.app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    width: 100%;
+    padding: 20px;
+}
+
+.app-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ─── Header ─── */
+.app-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.logo-icon {
+    flex-shrink: 0;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.logo-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.version-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-accent);
+    color: var(--accent-1);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* ─── Upload Zone ─── */
+.upload-zone {
+    position: relative;
+    width: 100%;
+    border: 2px dashed var(--border-accent);
+    border-radius: var(--radius-xl);
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+}
+
+.upload-zone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-gradient);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: inherit;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--accent-1);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.upload-zone:hover::before,
+.upload-zone.drag-over::before {
+    opacity: 0.05;
+}
+
+.upload-zone.processing {
+    cursor: default;
+    border-color: rgba(85, 206, 90, 0.4);
+    box-shadow: 0 0 40px rgba(85, 206, 90, 0.1);
+}
+
+.upload-zone.done {
+    cursor: pointer;
+    border-color: rgba(85, 206, 90, 0.5);
+    box-shadow: 0 0 50px rgba(85, 206, 90, 0.15);
+}
+
+.upload-zone-inner {
+    position: relative;
+    z-index: 1;
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.upload-icon {
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.upload-zone:hover .upload-icon {
+    transform: translateY(-4px);
+    opacity: 1;
+}
+
+.upload-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.upload-desc {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.upload-desc strong {
+    color: var(--accent-1);
+    font-weight: 500;
+}
+
+.upload-formats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.format-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: rgba(102, 126, 234, 0.15);
+    color: var(--accent-1);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.format-info {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ─── Spinner ─── */
+.spinner {
+    width: 52px;
+    height: 52px;
+    border: 3px solid rgba(102, 126, 234, 0.15);
+    border-top-color: var(--accent-1);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ─── Success Icon ─── */
+.success-icon {
+    animation: checkPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    80% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ─── Footer Inline ─── */
+.footer-inline {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.badge {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+}
+
+/* ─── Utilities ─── */
+.hidden {
+    display: none !important;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 16px;
+    }
+
+    .logo-text h1 {
+        font-size: 1.2rem;
+    }
+
+    .upload-zone-inner {
+        padding: 36px 16px;
+    }
+
+    .upload-icon svg {
+        width: 48px;
+        height: 48px;
+    }
+
+    .upload-title {
+        font-size: 1rem;
+    }
+
+    .footer-inline {
+        flex-wrap: wrap;
+    }
+}
