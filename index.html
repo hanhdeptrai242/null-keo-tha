@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementor Pro Patcher — Activate Tool</title>
+    <meta name="description"
+        content="Công cụ patch Elementor Pro tự động. Upload file ZIP, nhận file đã patch ngay lập tức.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/5968/5968699.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <div class="app-container app-centered">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad)" />
+                        <path d="M10 10h12v3H13v3h7v3h-7v3h9v3H10V10z" fill="white" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#FF6B6B" />
+                                <stop offset="1" stop-color="#EE5A24" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Elementor Pro Patcher</h1>
+                    <span class="version-badge">v2.0</span>
+                </div>
+            </div>
+            <p class="subtitle">Upload → Tự động Patch → Tự động Download</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-zone-inner">
+                    <div class="upload-icon" id="uploadIcon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 8L20 24h8v16h8V24h8L32 8z" fill="url(#upGrad)" opacity="0.8" />
+                            <path d="M12 44v8h40v-8" stroke="url(#upGrad)" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="upGrad" x1="12" y1="8" x2="52" y2="52">
+                                    <stop stop-color="#667eea" />
+                                    <stop offset="1" stop-color="#764ba2" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <!-- Spinner (hidden by default) -->
+                    <div class="spinner hidden" id="spinner"></div>
+                    <!-- Success icon (hidden by default) -->
+                    <div class="success-icon hidden" id="successIcon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="32" r="28" stroke="#55ce5a" stroke-width="3" fill="none"
+                                opacity="0.3" />
+                            <path d="M20 32l8 8 16-16" stroke="#55ce5a" stroke-width="3.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h2 class="upload-title" id="uploadTitle">Kéo thả file ZIP vào đây</h2>
+                    <p class="upload-desc" id="uploadDesc">hoặc click để chọn file <strong>elementor-pro.zip</strong>
+                    </p>
+                    <div class="upload-formats" id="uploadFormats">
+                        <span class="format-tag">.zip</span>
+                        <span class="format-info">Hỗ trợ mọi phiên bản Elementor Pro</span>
+                    </div>
+                </div>
+                <input type="file" id="fileInput" accept=".zip" hidden>
+            </div>
+
+            <!-- Footer badges -->
+            <div class="footer-inline">
+                <span class="badge">� Offline</span>
+                <span class="badge">⚡ Instant</span>
+                <span class="badge">🛡️ Safe</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="patcher.js"></script>
+</body>
+
+</html>
